@@ -51,4 +51,6 @@ published: false
     * Debian勉強会でdh-bazelの進捗について発表した
   * https://lists.debian.org/debian-bazel/2026/11/msg00007.html
     * dh-bazelに関するフィードバックを求める投稿を投げておいた
+  * https://github.com/aklomp/base64
+    * https://github.com/aklomp/base64/pull/161 に関して個別に作者にフィードバックした。Security Policyが設定されていないと報告が面倒だな。
 
