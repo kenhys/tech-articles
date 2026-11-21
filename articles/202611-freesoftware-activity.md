@@ -43,3 +43,12 @@ published: false
 * 11/17
   * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1153081
     * deskflow: 再現しなくなったということなのでバグをクローズした
+* 11/19
+  * https://github.com/rvm/rvm/pull/5682
+    * rvm: 3.3.14,3.4.13,4.0.10をインストールできるようにフィードバックした
+* 11/21
+  * https://slide.rabbit-shocker.org/authors/kenhys/tokyodebian-dh-bazel-202611/
+    * Debian勉強会でdh-bazelの進捗について発表した
+  * https://lists.debian.org/debian-bazel/2026/11/msg00007.html
+    * dh-bazelに関するフィードバックを求める投稿を投げておいた
+
