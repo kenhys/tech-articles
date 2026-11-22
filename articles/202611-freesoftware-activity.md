@@ -53,4 +53,5 @@ published: false
     * dh-bazelに関するフィードバックを求める投稿を投げておいた
   * https://github.com/aklomp/base64
     * https://github.com/aklomp/base64/pull/161 に関して個別に作者にフィードバックした。Security Policyが設定されていないと報告が面倒だな。
-
+* 11/22
+  * ウェブサイトのコンテンツの再構築実施
