@@ -55,3 +55,6 @@ published: false
     * https://github.com/aklomp/base64/pull/161 に関して個別に作者にフィードバックした。Security Policyが設定されていないと報告が面倒だな。
 * 11/22
   * ウェブサイトのコンテンツの再構築実施
+  * aklomp-base64: 懸念事項に関して個別にフィードバック
+* 11/23
+  * sentencepiece: 0.2.3-1をアップロードしておいた
