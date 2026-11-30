@@ -64,4 +64,7 @@ published: false
 * 11/30
   * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1150813
     * mozc: RMリクエストで指摘されたBuild-Dependsでの指摘事項を修正して3.33.6133+ds1-0.3をアップロードした
-
+  * https://salsa.debian.org/debian/mozc
+    * mozc: salsa CIの問題を修正した
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1155626
+    * adduser: バグ報告に対する返信きていたので、再度フィードバックした。REUSE_IDS=yesでも動作はするが、弊害あるしな
