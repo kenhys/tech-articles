@@ -58,3 +58,10 @@ published: false
   * aklomp-base64: 懸念事項に関して個別にフィードバック
 * 11/23
   * sentencepiece: 0.2.3-1をアップロードしておいた
+* 11/28
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1155626
+    * adduser 3.160のリグレッションについてフィードバックした
+* 11/30
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1150813
+    * mozc: RMリクエストで指摘されたBuild-Dependsでの指摘事項を修正して3.33.6133+ds1-0.3をアップロードした
+
