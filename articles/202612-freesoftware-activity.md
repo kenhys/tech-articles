@@ -23,5 +23,7 @@ published: false
   * groonga: 16.1.8+dfsg-1をアップロードした
   * groonga-normalizer-mysql: 1.3.1-1をアップロードした
 * 12/6
+  * https://github.com/7ka-Hiira/hazkey/pull/31
+    * hazkey: Ctrl+Hの別修正にかんするフィードバックをした
   * https://github.com/presire/hazkey-community/pull/3
     * hazkey-community: Ctrl+Hで削除できるようにフィードバックした hazkey側には別のPRがでていることも知った
