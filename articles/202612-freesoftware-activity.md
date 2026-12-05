@@ -18,3 +18,10 @@ published: false
 * 12/4
   * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1150813
     * mozc: RMの状況について確認するメールを投げておいた
+* 12/5
+  * aklomp-base64: 0.6.0-1をアップロードした
+  * groonga: 16.1.8+dfsg-1をアップロードした
+  * groonga-normalizer-mysql: 1.3.1-1をアップロードした
+* 12/6
+  * https://github.com/presire/hazkey-community/pull/3
+    * hazkey-community: Ctrl+Hで削除できるようにフィードバックした hazkey側には別のPRがでていることも知った
