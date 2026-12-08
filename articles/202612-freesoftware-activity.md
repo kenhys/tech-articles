@@ -27,3 +27,9 @@ published: false
     * hazkey: Ctrl+Hの別修正にかんするフィードバックをした
   * https://github.com/presire/hazkey-community/pull/3
     * hazkey-community: Ctrl+Hで削除できるようにフィードバックした hazkey側には別のPRがでていることも知った
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1152726
+    * uim: ppc64elでftbfsとあるが1:2.0.0-2では解消しているので閉じた
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1156510
+    * uim: 32bit環境でftbfsが発生しているのでフィードバックした
+  * https://github.com/uim/sigscheme/pull/36
+    * sigscheme: 32bit環境サポートをフィードバックした
