@@ -33,3 +33,16 @@ published: false
     * uim: 32bit環境でftbfsが発生しているのでフィードバックした
   * https://github.com/uim/sigscheme/pull/36
     * sigscheme: 32bit環境サポートをフィードバックした
+* 12/8
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1156764
+    * swiftlang: リリース版でクラッシュしてしまうのでフィードバックした
+* 12/9
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1156764
+    * swiftlang: パッチをバックポートして問題が解消していることを確認してフィードバックした
+* 12/10
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1143708
+    * swiftlang: linux/scc.hが削除された件についてフィードバックした
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1154034
+    * swiftlang: c2y-extensionsに関してフィードバックした
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1156764
+    * swiftlang: パッチの添付漏れがあったので追加で投げておいた
