@@ -67,7 +67,6 @@ hazkey-community自体の問題ではなくtoolchainの問題のようなので�
 どうやら最適化周りの既知の不具合を踏んでしまったようです。
 
 [swiftlang: swift-frontend crashes in SIL memory lifetime verifier with -O -whole-module-optimization](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1156764)
-https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1156764
 
 調べてみたところ、swift 6.4.0以降では修正されているようです。
 特に強いこだわりがないなら、swiftlyなどでより新し目のswiftを使ってビルドするというのでも良いかもしれません。
