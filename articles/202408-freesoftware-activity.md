@@ -1,5 +1,5 @@
 ---
-title: "My Free Software Activities in July 2024"
+title: "My Free Software Activities in August 2024"
 emoji: "🪔"
 type: "tech"
 topics: ["Debian"]

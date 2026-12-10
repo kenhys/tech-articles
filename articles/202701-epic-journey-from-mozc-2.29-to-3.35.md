@@ -1,5 +1,5 @@
 ---
-title: "Journey updating Mozc on Debian unstable from 2.29 to 3.33"
+title: "Journey updating Mozc on Debian unstable from 2.29 to 3.35"
 emoji: "🪔"
 type: "tech"
 topics: ["Debian", "Linux"]
