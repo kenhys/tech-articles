@@ -1,3 +1,11 @@
+---
+title: "dh-bazel has been accepted into the Debian archive"
+emoji: "🪔"
+type: "tech"
+topics: ["Debian"]
+published: false
+---
+
 # dh-bazel has been accepted into the Debian archive
 
 ## Introduction
