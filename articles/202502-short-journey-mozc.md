@@ -1,3 +1,11 @@
+---
+title: "Short journey to Mozc 2.29.5160.102+dfsg"
+emoji: "🪔"
+type: "tech"
+topics: ["Debian"]
+published: false
+---
+
 ## Introduction
 
 This is just a note-taking about how to upgrading Mozc package for up-coming trixie ready last year.
