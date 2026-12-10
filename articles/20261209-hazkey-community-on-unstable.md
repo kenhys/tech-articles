@@ -1,6 +1,6 @@
 ---
 title: "hazkey-communityをDebian unstableでビルドする方法"
-emoji: "🪔"
+emoji: "🍥"
 type: "tech"
 topics: ["Debian", "Linux"]
 published: true
