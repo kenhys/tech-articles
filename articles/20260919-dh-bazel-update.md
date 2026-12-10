@@ -1,3 +1,11 @@
+---
+title: "Building with dh-bazel, buildsystem support for debhelper experiment updates"
+emoji: "🪔"
+type: "tech"
+topics: ["Debian"]
+published: false
+---
+
 # Building with dh-bazel, buildsystem support for debhelper experiment updates
 
 ## Introduction

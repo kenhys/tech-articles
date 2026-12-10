@@ -1,3 +1,11 @@
+---
+title: "Migrating from hugo-theme-learn to alternative theme"
+emoji: "🪔"
+type: "tech"
+topics: ["Debian"]
+published: false
+---
+
 # Migrating from hugo-theme-learn to alternative theme
 
 ## Introduction

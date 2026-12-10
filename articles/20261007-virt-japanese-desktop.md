@@ -1,3 +1,11 @@
+---
+title: "Testing Japanese IMEs on virtual desktops with virt-japanese-desktop"
+emoji: "🪔"
+type: "tech"
+topics: ["Debian"]
+published: false
+---
+
 # Testing Japanese IMEs on virtual desktops with virt-japanese-desktop
 
 Japanese input method editors (IMEs) such as **Mozc** are essential for typing

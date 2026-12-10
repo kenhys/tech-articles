@@ -1,3 +1,11 @@
+---
+title: "Try to build Mozc with Bazel 7.7.1"
+emoji: "🪔"
+type: "tech"
+topics: ["Debian"]
+published: false
+---
+
 # Try to build Mozc with Bazel 7.7.1
 
 ## Introduction

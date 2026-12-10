@@ -1,3 +1,11 @@
+---
+title: "Budgie Desktop 10.10 is out, but not for me yet :("
+emoji: "🪔"
+type: "tech"
+topics: ["Debian"]
+published: false
+---
+
 # Budgie Desktop 10.10 is out, but not for me yet :(
 
 ## Introduction

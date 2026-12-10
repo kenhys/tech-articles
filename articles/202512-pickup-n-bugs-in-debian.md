@@ -1,3 +1,12 @@
+---
+title: "2025年のDebian sidで印象に残った不具合 n選"
+emoji: "🪔"
+type: "tech"
+topics: ["Debian"]
+published: false
+---
+
+
 # 2025年のDebian sidで印象に残った不具合 n選
 
 去年の記事は[2024年にDebian sidで踏んだ不具合8選](https://kenhys.hatenablog.jp/entry/2024/12/04/130508)です。
