@@ -1,5 +1,5 @@
 ---
-title: "Building with dh-bazel, buildsystem support for debhelper experiment updates"
+title: "Building with dh-bazel, debhelper experiment updates"
 emoji: "🪔"
 type: "tech"
 topics: ["Debian"]
