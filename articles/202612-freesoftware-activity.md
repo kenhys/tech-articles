@@ -46,3 +46,9 @@ published: false
     * swiftlang: c2y-extensionsに関してフィードバックした
   * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1156764
     * swiftlang: パッチの添付漏れがあったので追加で投げておいた
+  * https://github.com/rvm/rvm/pull/5696
+    * rvm: actions/staleを適用する提案を投げた
+* 12/11
+  * https://github.com/rvm/rvm/issues/5621
+  * https://github.com/rvm/rvm/issues/5636
+    * rvm: 新リリースに関するフィードバックをした
