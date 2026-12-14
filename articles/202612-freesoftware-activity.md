@@ -52,3 +52,6 @@ published: false
   * https://github.com/rvm/rvm/issues/5621
   * https://github.com/rvm/rvm/issues/5636
     * rvm: 新リリースに関するフィードバックをした
+* 12/14
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1157560
+    * mozc: uimとmozcが循環参照で移行できなくなっているのでbritneyでforce-hint設定するように依頼した
