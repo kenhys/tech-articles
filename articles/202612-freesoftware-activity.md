@@ -55,3 +55,8 @@ published: false
 * 12/14
   * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1157560
     * mozc: uimとmozcが循環参照で移行できなくなっているのでbritneyでforce-hint設定するように依頼した
+* 12/15
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1157651
+    * bazel-bootstrap: bazelでビルドできなくなっているのでフィードバックした
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1157713
+    * libgrpc-java: nettyとの組み合わせで問題が発生しているようなのでフィードバックしておいた
