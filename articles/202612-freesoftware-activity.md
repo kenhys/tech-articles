@@ -60,3 +60,7 @@ published: false
     * bazel-bootstrap: bazelでビルドできなくなっているのでフィードバックした
   * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1157713
     * libgrpc-java: nettyとの組み合わせで問題が発生しているようなのでフィードバックしておいた
+* 12/16
+  * https://salsa.debian.org/debian/uim/-/merge_requests/51
+    * uim: apparmorのプロファイルに関するレビューを実施した
+  * gr-framework: 0.73.30+dfsg-1をアップロードした
