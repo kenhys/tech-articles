@@ -64,3 +64,10 @@ published: false
   * https://salsa.debian.org/debian/uim/-/merge_requests/51
     * uim: apparmorのプロファイルに関するレビューを実施した
   * gr-framework: 0.73.30+dfsg-1をアップロードした
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1157713#12
+    * libgrpc-java: MR!3でも問題が解決することをフィードバックした
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1157651#15
+    * bazel-bootstrap: grpc-java MR!3でも問題が解決することをフィードバックした
+* 12/17
+  * https://salsa.debian.org/debian/uim/-/merge_requests/51
+    * uim: apparmorのプロファイルの扱いについて相談
