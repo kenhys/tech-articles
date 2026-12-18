@@ -1,6 +1,6 @@
 ---
 title: "Journey updating Mozc on Debian unstable from 2.29 to 3.35"
-emoji: "🪔"
+emoji: "🍥"
 type: "tech"
 topics: ["Debian", "Linux"]
 published: false
@@ -8,217 +8,385 @@ published: false
 
 ## Introduction
 
-This is just a note-taking epic story about how to upgrading Mozc package for up-coming forky ready.
+This is a note-taking epic story about how I updated the Mozc package for the upcoming forky release.
 
-Maybe Mozc 3.34.6239+ds1-0.1 will be shipped for Debian 14 (forky).
+Mozc was upgraded from 2.29.5160.102 to 3.33.6133 first, and then to 3.35.6354.
+3.35.6354 finally entered testing.
 
-Finally, Mozc was upgraded from 2.29.5160.102 to 3.34.6239!
+Mozc 3.35.6354 may be shipped for Debian 14 (forky).
 
-## bazel-bootstrap was upgraded to 7.7.1 on unstable
+It was not a straight road. There was a lot of trial and error on the way.
+This article explains it in the order listed below.
 
-In June 2026, I've found that bazel-bootstrap was upgraded to 7.7.1.
-It was not expected at all, and that was great news for Mozc.
-
-[https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1085173:title]
-
-That FTBFS was fixed in the Mozc upstream, but not applied for a while.
-Not only upstream patch, but also additional linkage patch was required to fix it.
-
-Mozc is the de-fact standard input method editor for Japanese.
-Most of Japanese uses it by default on linux desktop.
-
-(Even though frontend input method framework is different, the background engine is Mozc in most cases - 
-uim-mozc for task-japanese-desktop, ibus-mozc for task-japanese-gnome-desktop in Debian)
-
-There is a case that Mozc was re-built locally with integrated external dictionary
-to improve quantity of vocabulary. If FTBFS keep ongoing, it means that it blocks such a usage.
-So I've sent patches to fix it and they were merged.
+* Motivation to update Mozc
+* bazel-bootstrap was upgraded to 7.7.1 on unstable
+* The blockers for updating Mozc
+* Choose the target version of Mozc
+* Revisit existing patchsets for 3.33.6133
+* Mozc 3.33.6133 on experimental
+* Mozc 3.33.6133 on unstable
+* Mozc 3.33.6133 after the unstable upload
+* Develop dh-bazel
+* Mozc 3.34.6239 on experimental
+* Mozc 3.35.6354 on experimental
+* Mozc 3.35.6354 on unstable
+* Mozc 3.35.6354 on testing
+* Mozc and future in Debian
+* OT: Hardware breakage
 
 ## Motivation to update Mozc
 
-With fixing #1068186, I've also found Mozc version is not synced to upstream for a long time.
+For a long time, Mozc on Debian stayed at 2.29.5160.102.
 
-At that time, Mozc in unstable was version 2.28.4715.102+dfsg, but upstream already released 2.30.5544.102.
-It seems that Mozc's maintainer was too busy and can't afford to update it, so I've tried to do it.
+In 2024, I updated Mozc from 2.28.4715.102 to 2.29.5160.102 while fixing the following bug.
+
+[https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1085173:title]
+
+But that was the end of the road with GYP.
+Upstream had already switched from GYP to Bazel, and released 3.x versions after that.
+On Debian, we kept a lot of patches to build Mozc with GYP.
+We even restored build options that upstream had already removed.
+We also had to move from the GTK2 renderer to the GTK3 renderer by our own patch.
+
+The gap between Debian and upstream got bigger and bigger, and the patches got harder to keep.
+That was why I wanted to update Mozc to a newer version again.
+
+However, bazel-bootstrap on Debian was 4.x.
+It could not meet the Bazel version that newer Mozc requires,
+so there was nothing I could do.
+
+## bazel-bootstrap was upgraded to 7.7.1 on unstable
+
+In June 2026, I found that bazel-bootstrap was upgraded to 7.7.1.
+It was completely unexpected, and that was great news for Mozc.
+
+Mozc is (IMHO) the de facto standard input method editor for Japanese.
+Most Japanese users use it by default on Linux desktops.
+
+(Even though the frontend input method framework is different, the background engine is Mozc in most cases -
+ibus-mozc for task-japanese-gnome-desktop, fcitx5-mozc for task-japanese-kde-desktop in Debian)
+
+I thought that we could finally switch from GYP to Bazel,
+so I started to look into how to build Mozc with Bazel.
 
 ## The blockers for updating Mozc
 
-But, it was not so easy task to do so.
-If you want to package latest Mozc, there were many blockers.
+But it was not an easy task.
+If you wanted to package the latest Mozc, there were many blockers.
 
-* Newer Mozc requires Bazel to build, but there is no Bazel package to fit it (There is bazel-bootstrap 4.x, but it's old. v6.x or newer one is required.)
+* It was not clear which version of Mozc was the best target
+  (the latest one needed Bazel 9.x, but older ones need patches to work with newer abseil on Debian)
 * Newer abseil and protobuf were required
 * Renderer was changed to Qt. GTK renderer was removed
 * Revise existing patchsets (e.g. for UIM, for Fcitx)
 
-It was not all.
+That was not all.
 
-## Road to latest Mozc
+## Choose the target version of Mozc
 
-First, I knew the existence of debian-bazel, so I've posted about bazel-packaging progress.
+The first thing I did was to find which version of Mozc to target.
 
-[https://lists.debian.org/debian-bazel/2024/07/msg00000.html:title]
+Here is the list of Mozc releases at that time (July 2026).
 
-Sadly there was no response from it.
-Thus, it was not realistic to adopt Bazel as build tool chain.
-In other words, we need to keep GYP patch and maintain it.
-
-And as another topic, upstream changed renderer from GTK+ to Qt.
-
-Here are the major topics about each release of Mozc.
-
-* 2.30.5544.102 Require abseil 20240116.1 or later
-* 2.29.5544.102 GYP was deprecated
+* 2.29.5160.102 (on Debian)
+* 2.29.5268.102
 * 2.29.5374.102
-* 2.29.5268.102 No gtk renderer anymore, need Qt.
-* 2.29.5160.102 
-  * The last version that gtk renderer is available.
-  * --use_gyp_for_ibus_build option was removed.
-* 2.28.5029.102
-* 2.28.4880.102
-* 2.28.4715.102+dfsg Debian sid
+* 2.29.5544.102
+* 2.30.5544.102
+* 2.31.5712.102
+* 2.31.5851.102
+* 2.32.5994.102
+* 3.33.6089
+* 3.33.6133
+* 3.34.6239 (Latest)
 
-The internal renderer change are too big, and before GYP deprecation
-in 2.29.5544.102, GYP support was already removed gradually.
+The latest one, 3.34.6239, required Bazel 9.x.
+But bazel-bootstrap on Debian was 7.7.1, so I did not consider it at that time.
 
-As a result, target to 2.29.5160.102 was the practical approach to make it forward.
+Next, I looked at 2.31.5712.102, because it started to support Bazel 8.0.0.
+I thought it would be easier to handle, but it targets older abseil.
+That meant it would require a lot of patches to work with newer abseil on Debian.
 
-## Revisit existing patchsets for 2.28.4715.102+dfsg
+Then I looked at 3.33.6133. It requires Bazel 8.x, but I thought that if it
+did not use macros or other features specific to Bazel 8 or 9, it might still
+build with Bazel 7.7.1.
 
-Second, need to revisit existing patchset to triage them.
+As a result, I chose 3.33.6133 as the target.
+It may look like too big a jump from 2.29.5160.102, but it was the practical choice.
 
-* 0001-Update-uim-mozc-to-c979f127acaeb7b35d3344e8b1e40848e.patch 
-  * Required
-* 0002-Support-fcitx.patch 
-  * Required
+## Revisit existing patchsets for 3.33.6133
+
+Next, I needed to revisit the existing patchset for 2.29.5160.102.
+There were 18 numbered patches, plus an Fcitx5 backport. They covered GYP,
+the GTK renderer, uim and Fcitx integration, data files, and FTBFS fixes for
+newer abseil and protobuf.
+
+* 0001-Support-uim.patch
+  * Ported to 3.33 at first, but dropped later because uim upstream now provides uim-mozc
+* 0002-Support-fcitx.patch
+  * Replaced with the Fcitx5 patch from [fcitx/mozc](https://github.com/fcitx/mozc)
 * 0003-Change-compiler-from-clang-to-gcc.patch
-  * (maybe) Not needed anymore
-  * Related commits:
-    https://github.com/google/mozc/commit/ae169acdcc9f7c205a30d432486dcbf13dc3e316
-    https://github.com/google/mozc/commit/aba090da42a8366e72bc320dfafc3f9f93755edf
+  * Not needed anymore
 * 0004-Add-usage_dict.txt.patch
-  * Required. (maybe)
+  * Required. Updated to japanese-usage-dictionary 2025-01-25
 * 0005-Enable-verbose-build.patch
-  * Required.
 * 0006-Update-gyp-using-absl.patch
-  * Required and need **massive** refactoring.
 * 0007-common.gypi-Use-command-v-instead-of-which.patch
-  * (maybe) Not needed anymore
 * 0009-protobuf.gyp-Add-latomic-to-link_settings.patch
-  * Required. 
+* 0012-Enable-use_gyp_for_ibus_build-again.patch
+  * Not needed anymore, because we build Mozc with Bazel
+* 0008-renderer-Convert-Gtk2-to-Gtk3.patch
+* 0011-enable-deprecated-gtk-renderer.patch
+  * Not needed anymore, because 3.33 uses the Qt renderer
 * 0010-Fix-the-compile-error-of-ParseCommandLineFlags-with.patch
-  * Required. Should be merged into 0006 patch.
-* 0011-Fix-missing-abseil-gyp-link-settings.patch
-  * Required. Should be merged into 0006 patch.
+* 0013-ibus-drop-needless-client_mock.patch
+* 0014-protobuf-revert-internal-cleanup.patch
+* 0015-uim-mozc-fix-ftbfs.patch
+* 0016-Fix-FTBFS-with-absl-20240722.0.patch
+* 0017-Fix-FTBFS-CPP20-FCITX5-RISCV.patch
+* 0018-Fix-FTBFS-with-absl-20260107.0.patch
+  * Not needed anymore for 3.33
+* fcitx5-backport/e13338a41329f58e724801771f0cecf7338e24fb.patch
+  * Merged into the new Fcitx5 patch
 
-UIM patch was maintained in [third-party repository](https://github.com/e-kato/macuim),
-and directory structure was quite different from Mozc.
-It seems that maintenance activity was too low, so it was not enough that picking changes
-from macuim. It was required to fix FTBFS additionally.
+The biggest decision here was not to use the GTK3 renderer patch.
+Ubuntu had a patch to switch the renderer from GTK2 to GTK3,
+and Debian also applied it to 2.29.5160.102.
+It was the work of Ubuntu developers, so I hesitated to throw it away.
+But if we kept the GTK renderer, Debian would go further away from upstream again.
+To avoid that, I decided to move to the Qt renderer like upstream.
 
-Fcitx patch was also maintained in [fcitx/mozc](https://github.com/fcitx/mozc).
-But it tracks only master branch, so it was hard to pick patchset for specific version of Mozc.
+On the other hand, some new patches were required for 3.33.
 
-Finally, I could manage to refresh patchset for 2.29.5160.102.
+* Bazel 7.7.1 does not accept `//visibility:public` with other values, but Bazel 8.x or later does
+* FTBFS with newer protobuf, abseil and C++ toolchain on Debian
+* Icons from fcitx-artwork and Material Design Icons
+* Zip code data, so that you can convert a zip code into an address
 
-* support-uim.patch
-* support-fcitx.patch
-* change-compiler-from-clang-to-gcc.patch
-* add-japanese-usage-dictionary.patch
-* enable-verbose-build.patch
-* update-gyp-using-system-abseil.patch
-* gyp-using-command-instead-of-which.patch
-* gyp-protobuf-link-with-atomic.patch
-* enable-deprecated-gtk-renderer.patch
-* fix-compile-error-of-ParseCommandLineFlags.patch
-* enable-use_gyp_for_ibus_build-again.patch
-* ibus-drop-needless-client_mock.patch
-* protobuf-revert-internal-cleanup.patch
-* uim-mozc-fix-ftbfs.patch
+Finally, the patchset for 3.33.6133 became much smaller.
 
-## Improve packaging task
+* 0001-Support-fcitx5.patch
+* 0002-fcitx-artwork.patch
+* 0003-fcitx5-integration.patch
+* 0004-fix-mozc-visibility.patch
+* 0005-fix-mozc-ftbfs.patch
+* 0006-Add-usage_dict.txt.patch
+* 0007-Add-material-icons.patch
+* 0008-Add-zip-code-data.patch
 
-Mozc need to be repacked, but it didn't use Files-Excluded yet.
-So I've introduced d/watch to repack upstream source.
+## Mozc 3.33.6133 on experimental
 
-* [https://salsa.debian.org/debian/mozc/-/merge_requests/14:title]
+The first upload was not the end of the work.
+Once the package was installed on real desktops, many small problems appeared.
+There were many combinations to test: ibus, fcitx5 and uim as the input method
+framework, and GNOME, KDE, Xfce and others as the desktop environment.
+A problem could appear only in one of those combinations.
+I uploaded ten experimental versions in total, and fixed them one by one.
 
-It makes source package more reproducible.
+* Switched from GYP to Bazel 7.7.1, added offline adapter modules, and modernized packaging
+  (debhelper 14, Qt6 renderer, dropped `fcitx-mozc` and 32-bit architectures). (~exp1)
+* Refreshed the patchset and dropped the old GYP/GTK patches. (~exp1)
+* Dropped `uim-mozc` because of a `mozc_tool` double-destructor crash, then revived it
+  after fixing the SEGV and added `libmozc-protocol` for private shared libraries. (~exp3, ~exp4)
+* Reworked the fcitx5-mozc icon resources, from 16x16 images to SVG icons from
+  `fcitx-artwork`, and fixed the tray icon regression. (~exp5, ~exp8, ~exp9, ~exp10)
+* Applied DFSG review feedback, fixed `uscan`, and cleaned up copyright. (~exp5, ~exp6)
+* Updated the zip code data, most recently to 2026-08-31. (~exp2, ~exp10)
 
-## OT: Hardware breakage
+After ~exp10, I had no more known problems to fix. The package was ready for unstable.
 
-There was another blocker to do this task.
-I've hit the situation that g++ cause SEGV during building Mozc randomly.
-First, I wonder why it fails, but digging further more, finally I've found that
-memory module was corrupted. Thus I've lost 32GB memory modules. :-<
+## Mozc 3.33.6133 on unstable
 
-## Unexpected behaviour in uim-mozc
+The biggest change in this upload was that `uim-mozc` moved from
+`src:mozc` to `src:uim`.
 
-When uploaded Mozc 2.29.5160.102+dfsg-1 to experimental, 
-I've found that there is a case that uim-mozc behaves weird.
-The candidate words were shown with flickering.
+During the experimental phase, `uim-mozc` was still built from `src:mozc`.
+It was the source of the `mozc_tool` crash, and I had to drop and revive it.
+It was dropped in ~exp3, revived in ~exp4, and remained in the package
+through ~exp10.
+In the meantime, I learned that uim started to provide its own implementation
+of `uim-mozc`. It was a different implementation from the one in `src:mozc`,
+and it was designed to be used loosely coupled with Mozc.
+uim 1:1.9.8-1 added the `uim-mozc` binary package, together with
+`uim-gtk4-immodule` and `uim-wayland`, on 2026-09-29,
+before Mozc 3.33.6133+ds1-0.1 entered unstable.
+Because of that design, the old in-process `uim-mozc` patchset was no longer
+necessary.
 
-But it was not regression in this upload.
+For that reason, 3.33.6133+ds1-0.1 dropped the `uim-mozc` binary package and
+the uim patches from `src:mozc`. `uim-mozc` itself did not disappear;
+it is now provided by `src:uim`.
+This also made `libmozc-protocol` unnecessary; it had been introduced for the
+old `uim-mozc` setup. The `libmozc-protocol` package was removed in this upload,
+and the leftover `debian/libmozc-protocol.install` was dropped in 3.33.6133+ds1-0.2.
 
-uim-mozc with Wayland cause that problem.
+Moving `uim-mozc` to `src:uim` also meant that I had to get deeply involved in
+uim's packaging, which I had hardly touched before. I had to add the
+`uim-mozc` binary package to uim, enable its build option, and fix
+architecture and desktop integration issues.
 
-Thus GNOME and derivatives might not be affected because ibus-mozc will be used.
+This was not my work alone. NOKUBI Takatsugu (knok), the uim maintainer, and
+HIGUCHI Daisuke (dai) worked with me on the packaging and reviewed the changes.
 
-## Mozc 2.29.5160.102+dfsg-1
+## Mozc 3.33.6133 after the unstable upload
 
-As the patchset was matured, then uploaded 2.29.5160.102+dfsg-1 with --delayed 15 option.
+3.33.6133+ds1-0.1 was not the end of the unstable work.
+There were two more uploads before the package settled.
 
+3.33.6133+ds1-0.2 was uploaded on 2026-10-15.
+The DFSG team reviewed the package and pointed out some issues in
+`debian/copyright`. I applied the feedback.
+This upload also dropped the leftover `debian/libmozc-protocol.install`,
+which was no longer used after `uim-mozc` moved to `src:uim`.
+
+3.33.6133+ds1-0.3 was uploaded on 2026-11-30.
+The RM request pointed out that the Build-Depends should use
+`architecture-is-64-bit`. I applied it and uploaded 0.3.
+I also fixed the salsa CI problem around this time.
+
+Mozc 3.33.6133+ds1-0.3 migrated to testing on 2026-12-15.
+It was blocked for a while because uim and mozc had a circular dependency,
+but the migration went through without a force-hint.
+
+On the uim side, `uim-mozc` also needed several changes around the migration.
+
+* uim 1:1.9.8-2 fixed the `Architecture` field of `uim-mozc` for the
+  architectures supported by Mozc.
+* uim 1:1.9.9-1 fixed candidate window page navigation in `uim-mozc`
+  (Closes: #1148776).
+* uim 1:1.9.9-2 updated the `uim-mozc` architecture list to the 64-bit
+  little-endian architectures supported by Mozc (Closes: #1150813).
+* uim 2.0.0 followed later, and `uim-mozc` continued to be provided by
+  `src:uim`.
+
+In parallel, I was also testing 3.34.6239 and 3.35.6354 in experimental.
+
+## Develop dh-bazel
+
+Packaging Mozc with Bazel made me realize that Debian lacked a common way
+to build Bazel-based software with debhelper.
+
+Mozc no longer used GYP. Its build was driven by Bazel, and Bazel wanted to
+fetch external modules from the Bazel Central Registry. In Debian, the build
+must work offline and use the libraries already packaged in the archive.
+I had to translate each Bazel module into a Debian package or a local adapter,
+and the same kind of logic was needed in every Bazel package.
+
+In September 2026, I wrote a small prototype of `dh-bazel` as a debhelper
+buildsystem. It allowed Mozc's `debian/rules` to use the usual debhelper
+interface:
+
+```makefile
+%:
+	dh $@ --buildsystem=bazel
+
+override_dh_auto_build:
+	dh_auto_build -- //:hello
 ```
-$ dput --delayed 15 mozc_2.29.5160.102+dfsg-1_source.changes
-Uploading mozc using ftp to ftp-master (host: ftp.upload.debian.org; directory: /pub/UploadQueue/DELAYED/15-day)
-running allowed-distribution: check whether a local profile permits uploads to the target distribution
-running protected-distribution: warn before uploading to distributions where a special policy applies
-running checksum: verify checksums before uploading
-running suite-mismatch: check the target distribution for common errors
-running gpg: check GnuPG signatures before the upload
- signfile dsc mozc_2.29.5160.102+dfsg-1.dsc 719EB2D93DBE9C4D21FBA064F7FB75C566ED20E3
 
- fixup_buildinfo mozc_2.29.5160.102+dfsg-1.dsc mozc_2.29.5160.102+dfsg-1_amd64.buildinfo
- signfile buildinfo mozc_2.29.5160.102+dfsg-1_amd64.buildinfo 719EB2D93DBE9C4D21FBA064F7FB75C566ED20E3
+`dh-bazel` ran Bazel with a common set of startup and command options, so
+each package did not need to repeat them. I posted the prototype to the
+debian-bazel mailing list and used it to build Mozc locally.
 
- fixup_changes dsc mozc_2.29.5160.102+dfsg-1.dsc mozc_2.29.5160.102+dfsg-1_source.changes
- fixup_changes buildinfo mozc_2.29.5160.102+dfsg-1_amd64.buildinfo mozc_2.29.5160.102+dfsg-1_source.changes
- signfile changes mozc_2.29.5160.102+dfsg-1_source.changes 719EB2D93DBE9C4D21FBA064F7FB75C566ED20E3
+The first version was only a thin wrapper. The next step was to handle
+external modules. `dh-bazel` bundled adapter modules for common dependencies
+and accepted `DH_BAZEL_OVERRIDE_MODULES` to replace a Bazel module with a
+Debian system library. For modules that were not covered, it added
+`DH_BAZEL_PKGCONF_MODULES`, which searched `pkg-config` and fell back to the
+Build-Depends field.
 
-Successfully signed dsc, buildinfo, changes files
-Uploading mozc_2.29.5160.102+dfsg-1.dsc
-Uploading mozc_2.29.5160.102+dfsg-1.debian.tar.xz
-Uploading mozc_2.29.5160.102+dfsg-1_amd64.buildinfo
-Uploading mozc_2.29.5160.102+dfsg-1_source.changes
-```
+It was still not perfect. `dh-bazel` could not resolve every dependency, and
+it only handled the build step. The maintainer still had to list the built
+files in `debian/*.install`. But it removed a lot of repeated Bazel setup
+from Mozc's rules and made the package easier to maintain.
 
-Mozc 2.29.5160.102+dfsg-1 was landed at 2024-12-20.
+I talked about the progress at the Tokyo Debian meetup in November 2026 and
+asked for feedback on the debian-bazel mailing list. At the end of November
+2026, `dh-bazel` 0.10.1 was accepted into unstable, closing
+[ITP #1154961](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1154961).
+Mozc's Debian packaging started using `dh-bazel` for the unstable upload of
+3.35.6354. The experimental upload of 3.35.6354 was still built without it.
+The `dh-bazel` package is now maintained by the Debian Bazel Team.
+Demand for it is still limited, so I moved it into maintenance mode and will
+only add features needed for Mozc packaging.
 
-## Additional bug fixes
+## Mozc 3.34.6239 on experimental
 
-Additionally, the following bugs were also fixed.
+Mozc 3.34.6239+ds1-0.1~exp1 was also uploaded to experimental on 2026-10-17.
+Mozc 3.34.6239 requires Bazel 9.x. However, Mozc did not use features
+specific to Bazel 8 or 9, so it could still be built with Bazel 7.7.1.
+Since 3.33 had already switched the build system to Bazel, upgrading from
+3.33 to 3.34 was not much extra work.
 
-* [https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1045435:title]
+## Mozc 3.35.6354 on experimental
 
-* [https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1049806:title]
+Mozc 3.35.6354 could also be built with Bazel 7.7.1.
+Mozc 3.35.6354+ds1-0.1~exp1 was uploaded to experimental on 2026-10-31.
+This upload did not use `dh-bazel` yet; it was built with the previous
+manual Bazel setup.
 
-These bugs were fixed in [2.29.5160.102+dfsg-1.1](https://tracker.debian.org/news/1599998/accepted-mozc-2295160102dfsg-11-source-into-unstable/)
+This upload added adapter modules for abseil-py, google_benchmark and re2
+under `debian/third_party/`, added missing dependencies on re2 and
+python3-absl, refreshed the Fcitx5 patch, and fixed FTBFS with Mozc 3.35.6354.
 
-And more, I've found that even though missing pristine-tar branch commit, salsa CI succeeds.
-I've sent MR for this issue and already merged into.
+## Mozc 3.35.6354 on unstable
 
-* [https://salsa.debian.org/salsa-ci-team/pipeline/-/merge_requests/505:title]
+Now that Mozc 3.33.6133 had finally migrated to testing, I started to prepare
+Mozc 3.35.6354 for unstable. However, the work was interrupted by a
+bazel-bootstrap bug.
+
+bazel-bootstrap 7.7.1+ds-9 stopped working: the Bazel server crashed during
+startup and the gRPC transport failed.
+The previous 7.7.1+ds-8 had built the same source tree.
+The root cause was an incompatibility between libnetty-java 1:4.1.140-1 and
+libgrpc-java. I reported it as
+[bug #1157651](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1157651)
+and the libgrpc-java side as
+[bug #1157713](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1157713).
+
+A fix was to backport the netty HTTP/2 headers change to grpc-java
+([MR!3](https://salsa.debian.org/java-team/grpc-java/-/merge_requests/3)).
+
+While bazel-bootstrap was broken, I could not build Mozc for unstable.
+I used that time to work on switching Mozc's packaging to `dh-bazel`, which
+I had originally planned to do later.
+
+After the fix landed, bazel-bootstrap worked again.
+Mozc 3.35.6354, which uses `dh-bazel`, was then uploaded to unstable.
+
+## Mozc 3.35.6354 on testing
+
+Mozc 3.35.6354 finally migrated to testing.
 
 ## Mozc and future in Debian
 
-In this short journey, I gave up to updating more newer Mozc
-because the version of dependency libraries were not updated.
+This journey left Mozc in a much better shape.
 
-* [https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1081553:title]
-* [https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1034668:title]
+* `dh-bazel` simplified the Bazel-related parts of the packaging, so
+  `debian/rules` no longer needs to repeat the same Bazel setup.
+* Jumping from 2.29.5160.102 to 3.35.6354 instead of following every
+  intermediate release reduced the patchset from 18 patches to a much smaller
+  set; most of the old GYP and GTK patches are gone.
+* `uim-mozc` was separated from `src:mozc` and is now provided by `src:uim`,
+  so the uim patches are no longer needed either.
 
-Note that protobuf 3.25.4 on experimental depends on older absl
+Overall, Mozc is now much easier to maintain in Debian.
+
+There are still some dependency issues for future updates.
+
+For example, protobuf 3.25.4 on experimental depends on older absl
 20230802, so it must be rebuilt against absl 20240722.0.
 
-And more, we need to consider how to migrate from GTK renderer to
-Qt renderer in the future.
+We also need to consider how users migrate from the old GTK renderer to
+the Qt renderer.
+
+## OT: Hardware breakage
+
+This episode happened while I was fixing the Mozc package.
+
+While building Mozc, g++ started to cause SEGV randomly.
+At first I wondered why it failed, but digging further, I found that
+a memory module was corrupted.
+
+So, after all that effort to catch up with Mozc, what I lost was not
+my patience but 32GB of memory modules. :-<
