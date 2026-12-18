@@ -71,3 +71,9 @@ published: false
 * 12/17
   * https://salsa.debian.org/debian/uim/-/merge_requests/51
     * uim: apparmorのプロファイルの扱いについて相談
+  * https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1157958
+    * rrdtool: FTBFSが32bitでなくても発生するのでフィードバックした
+  * https://salsa.debian.org/rrdtool-team/rrdtool/-/merge_requests/7
+    * rrdtool: FTBFSを修正するためのフィードバックをした
+  * https://salsa.debian.org/rrdtool-team
+    * rrdtool-team: メンテナンス状況のテコ入れをしたいのでRequest accessを出してみた。DebianのRRDtoolチームって現在3名しかいなくて、かつBerndさんは積極的にメンテナンスはしないと明言していた( https://salsa.debian.org/rrdtool-team/rrdtool/-/merge_requests/6 )
