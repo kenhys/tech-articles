@@ -85,3 +85,5 @@ published: false
   * https://github.com/rvm/rvm/pull/5702
     * rvm: issue templateが機能していないのでフォームに切り替えるフィードバックをした
   * rvm:  各種修正済み等のissueを閉じて回った
+  * https://mentors.debian.net/package/dillo/
+    * dillo: 3.3.0-4のスポンサーアップロードをした
