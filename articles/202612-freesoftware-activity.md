@@ -77,3 +77,11 @@ published: false
     * rrdtool: FTBFSを修正するためのフィードバックをした
   * https://salsa.debian.org/rrdtool-team
     * rrdtool-team: メンテナンス状況のテコ入れをしたいのでRequest accessを出してみた。DebianのRRDtoolチームって現在3名しかいなくて、かつBerndさんは積極的にメンテナンスはしないと明言していた( https://salsa.debian.org/rrdtool-team/rrdtool/-/merge_requests/6 )
+* 12/19
+  * https://github.com/rvm/rvm/pull/5699
+    * rvm: approveされているのにマージされていないのでマージしておいた
+  * https://github.com/rvm/rvm/pull/5696
+    * rvm: stale化するフィードバックのPRを更新した
+  * https://github.com/rvm/rvm/pull/5702
+    * rvm: issue templateが機能していないのでフォームに切り替えるフィードバックをした
+  * rvm:  各種修正済み等のissueを閉じて回った
